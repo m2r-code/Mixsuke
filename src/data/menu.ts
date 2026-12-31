@@ -10,7 +10,7 @@ export const STORE_INFO = {
   whatsappNumber: '6289619774464',
   whatsappDisplay: '0896-1977-4464',
   openHours: 'Setiap Hari · 10.00 – 21.00 WIB',
-  menuPosterImage: '/assets/aistudio/Mixsuke_Menu_with_Corn__Citrus__and_Tansuke_59793155.png',
+  menuPosterImage: './assets/aistudio/Mixsuke_Menu_with_Corn__Citrus__and_Tansuke_59793155.png',
 };
 
 export const MENU_CATEGORIES: { id: MenuCategory; label: string }[] = [
@@ -108,7 +108,7 @@ export const PRODUCTS: Product[] = [
     category: 'jasuke',
     categoryLabel: 'Jasuke',
     price: 8000,
-    image: '/assets/aistudio/Jasuke_Original_6b342055.png',
+    image: './assets/aistudio/Jasuke_Original_6b342055.png',
     description:
       'Jagung manis pipil pilihan yang dikukus hangat hingga lembut, disiram saus susu kental manis creamy dan ditaburi parutan keju cheddar melimpah.',
     portionInfo: 'Cup 12 oz · Disajikan hangat',
@@ -124,7 +124,7 @@ export const PRODUCTS: Product[] = [
     category: 'ketan',
     categoryLabel: 'Tansuke',
     price: 10000,
-    image: '/assets/aistudio/Ketan_Hitam_with_Milk_and_Cheese_b79bf434.png',
+    image: './assets/aistudio/Ketan_Hitam_with_Milk_and_Cheese_b79bf434.png',
     description:
       'Ketan hitam pulen legit khas Mixsuke yang dimasak perlahan, berpadu sempurna dengan siraman susu creamy dan keju cheddar parut gurih.',
     portionInfo: 'Cup 12 oz · Pulen & legit',
@@ -139,7 +139,7 @@ export const PRODUCTS: Product[] = [
     category: 'jasuke',
     categoryLabel: 'Jasuke',
     price: 12000,
-    image: '/assets/aistudio/Layered_Corn__Berry_Rice__and_Caramelized_Banana_Dessert_eedfbd21.png',
+    image: './assets/aistudio/Layered_Corn__Berry_Rice__and_Caramelized_Banana_Dessert_eedfbd21.png',
     imageClassName: 'object-right',
     description:
       'Perpaduan jagung manis kukus hangat dengan potongan pisang karamel lembut yang wangi, dibalut susu creamy dan parutan keju melimpah.',
@@ -155,7 +155,7 @@ export const PRODUCTS: Product[] = [
     category: 'jasuke',
     categoryLabel: 'Jasuke',
     price: 13000,
-    image: '/assets/aistudio/Jasuke_Ketan_Hitam_Dessert_Cup_e8a0b49c.png',
+    image: './assets/aistudio/Jasuke_Ketan_Hitam_Dessert_Cup_e8a0b49c.png',
     description:
       'Dua kenikmatan dalam satu cup: dasar jagung manis lembut dengan lapisan ketan hitam legit di atasnya, disiram susu creamy dan keju parut tebal.',
     portionInfo: 'Cup 14 oz · 2 lapis nikmat',
@@ -171,7 +171,7 @@ export const PRODUCTS: Product[] = [
     category: 'jasuke',
     categoryLabel: 'Menu Spesial',
     price: 15000,
-    image: '/assets/aistudio/Layered_Corn__Berry_Rice__and_Caramelized_Banana_Dessert_eedfbd21.png',
+    image: './assets/aistudio/Layered_Corn__Berry_Rice__and_Caramelized_Banana_Dessert_eedfbd21.png',
     description:
       'Menu andalan Mixsuke dalam boks porsi puas: jagung manis hangat, ketan hitam pulen, dan pisang karamel dalam satu sajian bertabur keju melimpah.',
     portionInfo: 'Box besar 500 ml · Paling lengkap',
@@ -188,7 +188,7 @@ export const PRODUCTS: Product[] = [
     categoryLabel: 'Paket Hemat',
     price: 12000,
     originalPrice: 13000,
-    image: '/assets/aistudio/Jasuke_original___Jeruk_Peras_414ba53d.png',
+    image: './assets/aistudio/Jasuke_original___Jeruk_Peras_414ba53d.png',
     description:
       'Paket hemat paling laris: seporsi Jasuke Original hangat berpadu kesegaran Es Jeruk Peras murni. Lebih hemat Rp 1.000 dibanding beli satuan.',
     portionInfo: '1 Cup Jasuke Original + 1 Cup Es Jeruk Peras',
@@ -205,7 +205,7 @@ export const PRODUCTS: Product[] = [
     category: 'minuman',
     categoryLabel: 'Minuman',
     price: 5000,
-    image: '/assets/aistudio/Jeruk_Peras_6b4b7872.png',
+    image: './assets/aistudio/Jeruk_Peras_6b4b7872.png',
     description:
       'Minuman jeruk peras segar yang diperas langsung saat pesanan dibuat. Cocok dinikmati dingin dengan es batu atau hangat saat santai di Setu Cilodong.',
     portionInfo: 'Cup 14 oz · Diperas langsung',

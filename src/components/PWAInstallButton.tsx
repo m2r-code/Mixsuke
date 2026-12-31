@@ -21,7 +21,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
   const handleCopyUrl = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.origin);
+      await navigator.clipboard.writeText(window.location.href);
       setCopiedUrl(true);
       setTimeout(() => setCopiedUrl(false), 2000);
     } catch {
@@ -202,7 +202,7 @@ export const AndroidInstallBanner: React.FC = () => {
     <section className="rounded-2xl bg-white border border-[#E7E5DF] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div className="flex items-center gap-4 min-w-0">
         <img
-          src="/pwa-192x192.png"
+          src="./pwa-192x192.png"
           alt="Ikon Aplikasi Mixsuke"
           className="w-12 h-12 rounded-xl shrink-0 border border-[#E7E5DF]"
         />

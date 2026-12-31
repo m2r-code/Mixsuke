@@ -435,7 +435,7 @@ function MixsukeApp() {
                   <div className="grid grid-cols-2 gap-3 w-full max-w-sm items-center">
                     <div className="rounded-2xl bg-white/85 p-3 border border-[#E7E5DF]">
                       <img
-                        src="/assets/aistudio/Jasuke_Original_6b342055.png"
+                        src="./assets/aistudio/Jasuke_Original_6b342055.png"
                         alt="Jasuke Original Mixsuke"
                         referrerPolicy="no-referrer"
                         className="w-full h-32 sm:h-36 object-contain"
@@ -452,7 +452,7 @@ function MixsukeApp() {
 
                     <div className="rounded-2xl bg-white/85 p-3 border border-[#E7E5DF]">
                       <img
-                        src="/assets/aistudio/Jasuke_Ketan_Hitam_Dessert_Cup_e8a0b49c.png"
+                        src="./assets/aistudio/Jasuke_Ketan_Hitam_Dessert_Cup_e8a0b49c.png"
                         alt="Jasuke Ketan Hitam Mixsuke"
                         referrerPolicy="no-referrer"
                         className="w-full h-32 sm:h-36 object-contain"
@@ -469,7 +469,7 @@ function MixsukeApp() {
 
                     <div className="col-span-2 rounded-2xl bg-white/90 p-3 border border-[#E7E5DF] flex items-center gap-3">
                       <img
-                        src="/assets/aistudio/Layered_Corn__Berry_Rice__and_Caramelized_Banana_Dessert_eedfbd21.png"
+                        src="./assets/aistudio/Layered_Corn__Berry_Rice__and_Caramelized_Banana_Dessert_eedfbd21.png"
                         alt="Jasuke Komplit Ketan Hitam dan Pisang"
                         referrerPolicy="no-referrer"
                         className="w-24 h-16 object-contain shrink-0"
