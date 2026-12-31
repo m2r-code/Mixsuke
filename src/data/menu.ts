@@ -124,7 +124,7 @@ export const PRODUCTS: Product[] = [
     category: 'ketan',
     categoryLabel: 'Tansuke',
     price: 10000,
-    image: './assets/aistudio/Ketan_Hitam_with_Milk_and_Cheese_b79bf434.png',
+    image: './assets/aistudio/Tansuke_a8c04a69.png',
     description:
       'Ketan hitam pulen legit khas Mixsuke yang dimasak perlahan, berpadu sempurna dengan siraman susu creamy dan keju cheddar parut gurih.',
     portionInfo: 'Cup 12 oz · Pulen & legit',
@@ -139,8 +139,7 @@ export const PRODUCTS: Product[] = [
     category: 'jasuke',
     categoryLabel: 'Jasuke',
     price: 12000,
-    image: './assets/aistudio/Layered_Corn__Berry_Rice__and_Caramelized_Banana_Dessert_eedfbd21.png',
-    imageClassName: 'object-right',
+    image: './assets/aistudio/Jasuke_Pisang_5e8d6d6a.png',
     description:
       'Perpaduan jagung manis kukus hangat dengan potongan pisang karamel lembut yang wangi, dibalut susu creamy dan parutan keju melimpah.',
     portionInfo: 'Box spesial · Hangat & wangi',

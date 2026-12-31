@@ -2,7 +2,6 @@ import React, { useMemo, useState } from 'react';
 import { User } from 'firebase/auth';
 import {
   CheckCircle2,
-  Clock,
   Cloud,
   FileDown,
   ImageDown,
@@ -11,7 +10,6 @@ import {
   MessageCircle,
   Receipt,
   Search,
-  Sparkles,
   XCircle,
 } from 'lucide-react';
 import { OrderRecord, OrderStatus } from '../types';
@@ -34,10 +32,8 @@ interface HistoryViewProps {
   onGoToMenu: () => void;
 }
 
-const STATUS_FILTERS: { id: 'all' | OrderStatus; label: string }[] = [
+const STATUS_FILTERS: { id: 'all' | 'completed'; label: string }[] = [
   { id: 'all', label: 'Semua' },
-  { id: 'pending', label: 'Menunggu' },
-  { id: 'processing', label: 'Dibuat' },
   { id: 'completed', label: 'Selesai' },
 ];
 
@@ -51,7 +47,7 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
   onUpdateStatus,
   onGoToMenu,
 }) => {
-  const [statusFilter, setStatusFilter] = useState<'all' | OrderStatus>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'completed'>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
@@ -88,9 +84,8 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
   const renderStatusIcon = (status: OrderStatus) => {
     switch (status) {
       case 'pending':
-        return <Clock className="w-3.5 h-3.5 text-[#B45309] shrink-0" />;
       case 'processing':
-        return <Sparkles className="w-3.5 h-3.5 text-[#0B6BB8] shrink-0" />;
+        return <MessageCircle className="w-3.5 h-3.5 text-[#14532D] shrink-0" />;
       case 'completed':
         return <CheckCircle2 className="w-3.5 h-3.5 text-[#14532D] shrink-0" />;
       case 'cancelled':
@@ -335,16 +330,6 @@ export const HistoryView: React.FC<HistoryViewProps> = ({
                         Perbarui status:
                       </span>
                       <div className="flex items-center gap-1.5">
-                        {order.status === 'pending' && (
-                          <button
-                            type="button"
-                            disabled={updatingId === order.id}
-                            onClick={() => handleStatusChange(order, 'processing')}
-                            className="min-h-[34px] px-2.5 rounded-lg border border-[#C3E2FA] bg-[#F0F7FD] text-[11px] font-semibold text-[#0B6BB8] hover:bg-[#E2F1FC] cursor-pointer whitespace-nowrap"
-                          >
-                            Diproses
-                          </button>
-                        )}
                         <button
                           type="button"
                           disabled={updatingId === order.id}

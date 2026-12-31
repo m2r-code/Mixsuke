@@ -104,6 +104,13 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
 
         {/* Thermal Receipt Preview */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+          {justCreated && (
+            <div className="rounded-xl bg-[#F0FDF4] border border-[#BBF7D0] px-4 py-3 text-xs text-[#14532D] leading-relaxed">
+              Notifikasi transaksi telah diarahkan ke WhatsApp{' '}
+              <strong className="font-mono">{STORE_INFO.danaNumber}</strong>. Jika WhatsApp belum terbuka otomatis, ketuk tombol hijau di bawah.
+            </div>
+          )}
+
           {exportFeedback && (
             <div className="rounded-xl bg-[#14532D] text-white px-4 py-2.5 text-xs font-medium flex items-center gap-2">
               <Check className="w-4 h-4 shrink-0 text-[#FACC15]" />
@@ -281,7 +288,7 @@ export const ReceiptModal: React.FC<ReceiptModalProps> = ({
             className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#14532D] text-white text-sm font-semibold hover:bg-[#0F3F22] active:scale-[0.99] transition-all flex items-center justify-center gap-2 whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4 shrink-0" />
-            <span>Kirim Pesanan via WhatsApp</span>
+            <span>Kirim Notifikasi WA ({STORE_INFO.danaNumber})</span>
           </a>
 
           <div className="grid grid-cols-3 gap-2">

@@ -30,7 +30,11 @@ import {
   PaymentMethod,
   Product,
 } from './types';
-import { formatRupiah, generateOrderCode } from './utils/format';
+import {
+  formatRupiah,
+  generateOrderCode,
+  openWhatsAppNotification,
+} from './utils/format';
 import { CartCheckoutView } from './components/CartCheckoutView';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { HistoryView } from './components/HistoryView';
@@ -253,7 +257,15 @@ function MixsukeApp() {
       // Always keep immediate local copy for offline reliability
       setLocalOrders((prev) => [newOrder, ...prev.slice(0, 99)]);
 
-      // Sync to Firestore if signed in
+      // Trigger immediate WhatsApp notification to 089619774464 within user gesture
+      openWhatsAppNotification(newOrder);
+
+      setCart([]);
+      setReceiptOrder(newOrder);
+      setReceiptJustCreated(true);
+      setActiveTab('riwayat');
+
+      // Sync to Firestore in background if signed in
       if (user) {
         try {
           await saveOrderToCloud(newOrder);
@@ -261,11 +273,6 @@ function MixsukeApp() {
           console.error('Gagal menyimpan ke cloud, tersimpan secara lokal:', err);
         }
       }
-
-      setCart([]);
-      setReceiptOrder(newOrder);
-      setReceiptJustCreated(true);
-      setActiveTab('riwayat');
     } finally {
       setIsSubmitting(false);
     }

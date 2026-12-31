@@ -32,9 +32,8 @@ export function generateOrderCode(): string {
 export function getStatusLabel(status: OrderStatus): string {
   switch (status) {
     case 'pending':
-      return 'Menunggu Konfirmasi';
     case 'processing':
-      return 'Sedang Dibuat';
+      return 'Tercatat · WA';
     case 'completed':
       return 'Selesai';
     case 'cancelled':
@@ -44,15 +43,15 @@ export function getStatusLabel(status: OrderStatus): string {
 
 export function buildWhatsAppMessage(order: OrderRecord): string {
   const lines: string[] = [
-    `*PESANAN MIXSUKE*`,
+    `*NOTIFIKASI TRANSAKSI MIXSUKE*`,
     `No. Struk: *${order.orderCode}*`,
     `Tanggal: ${formatDateTime(order.createdAtMs)}`,
     `--------------------------------`,
-    `Nama: ${order.customerName}`,
+    `Nama Pemesan: ${order.customerName}`,
   ];
 
   if (order.customerPhone) {
-    lines.push(`No. WA: ${order.customerPhone}`);
+    lines.push(`No. WA Pemesan: ${order.customerPhone}`);
   }
 
   lines.push(
@@ -92,7 +91,7 @@ export function buildWhatsAppMessage(order: OrderRecord): string {
   lines.push(
     `--------------------------------`,
     `Lokasi Outlet: ${STORE_INFO.address}`,
-    `Mohon konfirmasi pesanan saya ya. Terima kasih!`
+    `Notifikasi otomatis transaksi dari Aplikasi Mixsuke.`
   );
 
   return lines.join('\n');
@@ -101,4 +100,15 @@ export function buildWhatsAppMessage(order: OrderRecord): string {
 export function buildWhatsAppUrl(order: OrderRecord): string {
   const text = encodeURIComponent(buildWhatsAppMessage(order));
   return `https://wa.me/${STORE_INFO.whatsappNumber}?text=${text}`;
+}
+
+export function openWhatsAppNotification(order: OrderRecord): void {
+  const url = buildWhatsAppUrl(order);
+  const link = document.createElement('a');
+  link.href = url;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
 }
