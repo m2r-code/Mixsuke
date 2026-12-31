@@ -1,0 +1,140 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email == 'gokil.coffeeburger@gmail.com';
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(ownerId) {
+      return isSignedIn() && request.auth.uid == ownerId;
+    }
+
+    function isValidOrderItem(item) {
+      return item is map
+        && item.keys().hasAll(['productId', 'productName', 'variantName', 'sweetness', 'quantity', 'unitPrice', 'subtotal'])
+        && item.keys().hasOnly(['productId', 'productName', 'variantName', 'sweetness', 'note', 'quantity', 'unitPrice', 'subtotal'])
+        && item.productId is string && item.productId.size() >= 1 && item.productId.size() <= 64
+        && item.productName is string && item.productName.size() >= 1 && item.productName.size() <= 80
+        && item.variantName is string && item.variantName.size() >= 1 && item.variantName.size() <= 80
+        && item.sweetness is string && item.sweetness.size() >= 1 && item.sweetness.size() <= 40
+        && (!('note' in item) || (item.note is string && item.note.size() <= 160))
+        && item.quantity is int && item.quantity >= 1 && item.quantity <= 50
+        && item.unitPrice is int && item.unitPrice >= 1000 && item.unitPrice <= 500000
+        && item.subtotal is int && item.subtotal >= 1000 && item.subtotal <= 10000000;
+    }
+
+    function isValidOrder(data) {
+      return data is map
+        && data.keys().hasAll([
+          'orderCode', 'ownerId', 'customerName', 'customerPhone',
+          'deliveryType', 'deliveryAddress', 'paymentMethod', 'danaNumber',
+          'status', 'note', 'items', 'itemCount', 'totalAmount',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderCode', 'ownerId', 'customerName', 'customerPhone',
+          'deliveryType', 'deliveryAddress', 'paymentMethod', 'danaNumber',
+          'status', 'note', 'items', 'itemCount', 'totalAmount',
+          'createdAt', 'updatedAt'
+        ])
+        && data.orderCode is string
+        && data.orderCode.size() >= 6
+        && data.orderCode.size() <= 32
+        && data.orderCode.matches('^MXS-[0-9]{8}-[A-Z0-9]{4}$')
+        && data.ownerId is string
+        && isValidId(data.ownerId)
+        && data.customerName is string
+        && data.customerName.size() >= 1
+        && data.customerName.size() <= 80
+        && data.customerPhone is string
+        && data.customerPhone.size() <= 24
+        && data.deliveryType in ['pickup', 'delivery']
+        && data.deliveryAddress is string
+        && data.deliveryAddress.size() <= 240
+        && data.paymentMethod in ['dana', 'cash']
+        && data.danaNumber is string
+        && data.danaNumber.size() <= 24
+        && data.status in ['pending', 'processing', 'completed', 'cancelled']
+        && data.note is string
+        && data.note.size() <= 240
+        && data.items is list
+        && data.items.size() >= 1
+        && data.items.size() <= 20
+        && isValidOrderItem(data.items[0])
+        && data.itemCount is int
+        && data.itemCount >= 1
+        && data.itemCount <= 100
+        && data.totalAmount is int
+        && data.totalAmount >= 1000
+        && data.totalAmount <= 10000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /orders/{orderId} {
+      allow get: if isSignedIn()
+        && isValidId(orderId)
+        && (isOwner(existing().ownerId) || isAdmin());
+
+      allow list: if isSignedIn()
+        && (existing().ownerId == request.auth.uid || isAdmin());
+
+      allow create: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().orderCode == existing().orderCode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && (
+          isAdmin()
+          || (
+            isOwner(existing().ownerId)
+            && !(existing().status in ['completed', 'cancelled'])
+            && incoming().status in ['processing', 'completed', 'cancelled']
+          )
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(orderId)
+        && (isOwner(existing().ownerId) || isAdmin());
+    }
+  }
+}

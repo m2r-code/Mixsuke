@@ -1,0 +1,6 @@
+{
+  "name": "Mixsuke — Pemesanan Jasuke & Tansuke Cilodong",
+  "description": "Aplikasi pemesanan Mixsuke Seberang Setu Cilodong Depok. Pesan Jasuke, Tansuke, dan Paket Hemat via WhatsApp, bayar ke DANA 089619774464, lengkap dengan keranjang, riwayat transaksi, serta cetak struk PDF dan JPEG.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

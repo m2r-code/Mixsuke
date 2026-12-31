@@ -1,0 +1,111 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "Pesanan pelanggan Mixsuke lengkap dengan rincian item, varian rasa, info pembayaran DANA, dan status pesanan.",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "maxLength": 32,
+          "minLength": 6,
+          "pattern": "^MXS-[0-9]{8}-[A-Z0-9]{4}$",
+          "description": "Kode unik struk pesanan Mixsuke"
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID Firebase pengguna pemilik pesanan"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Nama pemesan"
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Nomor WhatsApp pemesan"
+        },
+        "deliveryType": {
+          "type": "string",
+          "enum": ["pickup", "delivery"],
+          "description": "Metode pengambilan atau pengantaran"
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Alamat pengantaran sekitar Setu Cilodong Depok"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["dana", "cash"],
+          "description": "Metode pembayaran DANA 089619774464 atau Tunai"
+        },
+        "danaNumber": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "Nomor tujuan DANA Mixsuke"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "processing", "completed", "cancelled"],
+          "description": "Status transaksi pesanan"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240,
+          "description": "Catatan tambahan pesanan"
+        },
+        "items": {
+          "type": "array",
+          "description": "Daftar produk yang dipesan (maksimal 20 item per pesanan)"
+        },
+        "itemCount": {
+          "type": "integer",
+          "description": "Total jumlah porsi item"
+        },
+        "totalAmount": {
+          "type": "integer",
+          "description": "Total harga pesanan dalam Rupiah"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu server saat pesanan dibuat"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Waktu server saat pesanan terakhir diperbarui"
+        }
+      },
+      "required": [
+        "orderCode",
+        "ownerId",
+        "customerName",
+        "customerPhone",
+        "deliveryType",
+        "deliveryAddress",
+        "paymentMethod",
+        "danaNumber",
+        "status",
+        "note",
+        "items",
+        "itemCount",
+        "totalAmount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Menyimpan riwayat transaksi pesanan Mixsuke yang terisolasi berdasarkan ownerId pengguna atau admin outlet."
+    }
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#14532D"/>
+  <circle cx="256" cy="256" r="184" fill="#1A6538"/>
+  <path d="M184 316c0-88 32-160 72-160s72 72 72 160c0 24-16 40-72 40s-72-16-72-40z" fill="#FACC15"/>
+  <path d="M214 204h24v24h-24zm44 0h24v24h-24zm-56 38h24v24h-24zm44 0h24v24h-24zm44 0h24v24h-24zm-88 38h24v24h-24zm44 0h24v24h-24zm44 0h24v24h-24z" fill="#EAB308"/>
+  <path d="M156 268c22 52 54 96 100 108-40 8-88-16-108-70-4-12-2-26 8-38z" fill="#4ADE80"/>
+  <path d="M356 268c-22 52-54 96-100 108 40 8 88-16 108-70 4-12 2-26-8-38z" fill="#22C55E"/>
+  <text x="256" y="438" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="68" fill="#FFFFFF" letter-spacing="2">MIXSUKE</text>
+</svg>
